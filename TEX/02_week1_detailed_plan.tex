@@ -1,0 +1,223 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs,longtable,array,enumitem,xcolor,amssymb,fancyhdr,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black}
+\newcommand{\cb}{$\square$}
+\definecolor{accent}{HTML}{1F4E79}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Week 1 Detailed Plan}
+\rhead{Page \thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist[itemize]{leftmargin=*,itemsep=1pt,label=\cb}
+
+% \dayplan{Day}{DSA topic}{DBMS topic}
+\newcommand{\dayplan}[3]{\newpage\section*{\textcolor{accent}{#1: #2 \textbar{} #3}}}
+\newcommand{\blk}[1]{\textbf{#1}\par}
+
+\begin{document}
+
+\begin{center}
+{\LARGE \textbf{Week 1: Basics, Sorting, Arrays, Hashing + DBMS Foundations}}\\[4pt]
+Goal: get into rhythm, set up your system (tracker, notes, mistake log), and be solid on arrays and hashing.\\
+Time per day: about 4.5 hours (DSA learn 45 min, DSA practice 105 min, DBMS 60 min, notes + revision 30 min).
+\end{center}
+
+\section*{Before Day 1: setup (30 min)}
+\begin{itemize}
+\item Pick \textbf{one language} (C++ or Java) and stick to it.
+\item Create a \textbf{tracker} (Notion or Google Sheet): Problem, Link, Pattern, Date, Attempts, Revision dates (1/3/7/30 days), Status.
+\item Create a \textbf{mistake log} (use \texttt{05\_mistake\_log.tex}).
+\item Create a GitHub repo \texttt{dsa-solutions}; name files like \texttt{array\_kadane.cpp}.
+\item Create DBMS notes: one page per topic plus an Interview Q\&A page (use \texttt{06\_dbms\_notes.tex}).
+\item Install MySQL or PostgreSQL now so Week 2 starts smoothly (optional).
+\end{itemize}
+
+% ---------------- MONDAY ----------------
+\dayplan{Monday}{Basics, math, patterns}{DBMS intro}
+\blk{DSA learn (45 min)}
+Time and space complexity (loops, nested loops, recursion) and your language's STL/collections (vector/ArrayList, pair, map, set, sort). \emph{Source:} Striver A2Z Step 1.
+
+\blk{DSA practice (105 min), 6 problems}
+\begin{itemize}
+\item Reverse a number (LC 7)
+\item Palindrome number (LC 9)
+\item Count digits + Armstrong number
+\item GCD / HCF (Euclid's algorithm)
+\item Check prime in $O(\sqrt{n})$, print all divisors
+\item Pattern printing: pyramid, inverted triangle, diamond
+\end{itemize}
+State the complexity before coding problems 5 and 6.
+
+\blk{DBMS (60 min)}
+\begin{itemize}
+\item Learn (30): what is a DBMS, file system vs DBMS (redundancy, inconsistency, concurrent access, security), 3-tier architecture, DBMS users.
+\item Q\&A (30): ``Why DBMS over file system?'', ``What is data independence?'', ``Schema vs instance?''
+\end{itemize}
+\emph{Source:} Gate Smashers DBMS playlist, first 5--6 videos.
+
+\blk{Notes (30 min)}
+Complexity cheat table ($O(1)$, $O(\log n)$, $O(n)$, $O(n\log n)$, $O(n^2)$, $O(2^n)$) and the DBMS page.
+
+% ---------------- TUESDAY ----------------
+\dayplan{Tuesday}{Sorting}{Data models and schema}
+\blk{DSA learn (45 min)}
+Selection, bubble, insertion, merge, quick sort: how each works, best/worst/average complexity, stability, in-place or not. \emph{Source:} Striver A2Z Step 2.
+
+\blk{DSA practice (105 min)}
+\begin{itemize}
+\item Code selection, bubble, insertion sort from scratch (no looking)
+\item Code merge sort (recursion + merge step)
+\item Code quick sort (partition function)
+\item Sort an Array (LC 912) using your own merge or quick sort
+\item Redo Monday's problems 1--3 without looking at old code
+\end{itemize}
+On paper: why merge sort is $O(n\log n)$ and why quick sort's worst case is $O(n^2)$.
+
+\blk{DBMS (60 min)}
+\begin{itemize}
+\item Learn: data models (hierarchical, network, relational, object), 3-schema architecture (physical, logical, view), physical vs logical data independence.
+\item Q\&A: ``3-schema architecture and why it exists?'', ``DDL vs DML vs DCL vs TCL'' (definitions only).
+\end{itemize}
+
+\blk{Notes}
+Sorting comparison table (algorithm, best, worst, space, stable?) plus 3-line notes per sort.
+
+% ---------------- WEDNESDAY ----------------
+\dayplan{Wednesday}{Arrays (easy)}{ER model}
+\blk{DSA learn (45 min)}
+Array basics, two-pass and in-place mindset, and the ``brute, better, optimal'' approach. \emph{Source:} Striver A2Z Step 3 (arrays, easy).
+
+\blk{DSA practice (105 min), 6 problems}
+\begin{itemize}
+\item Largest and second largest element
+\item Check if array is sorted and rotated (LC 1752)
+\item Remove duplicates from sorted array (LC 26)
+\item Rotate array by k (LC 189), try the reversal method
+\item Move zeroes (LC 283)
+\item Missing number (LC 268): sum method, then XOR
+\end{itemize}
+For each, write the brute-force and optimal approach in your note.
+
+\blk{DBMS (60 min)}
+\begin{itemize}
+\item Learn: entities (strong, weak), attributes (simple, composite, multivalued, derived), relationships, cardinality (1:1, 1:N, M:N), participation (total/partial).
+\item Practice: draw ER diagrams for (a) college: student, course, teacher, (b) hospital: doctor, patient, appointment.
+\end{itemize}
+
+\blk{Notes}
+Sketch or photo both ER diagrams into your DBMS notes.
+
+% ---------------- THURSDAY ----------------
+\dayplan{Thursday}{Hashing, frequency}{Relational model and keys}
+\blk{DSA learn (45 min)}
+Hash map and set basics, frequency counting, when hashing beats sorting, average $O(1)$ vs worst case. \emph{Source:} Striver A2Z Step 3 (hashing).
+
+\blk{DSA practice (105 min), 6 problems}
+\begin{itemize}
+\item Two Sum (LC 1): brute $O(n^2)$, then hash map $O(n)$
+\item Contains Duplicate (LC 217)
+\item Valid Anagram (LC 242)
+\item Single Number (LC 136)
+\item Max Consecutive Ones (LC 485)
+\item Longest Consecutive Sequence (LC 128): hardest of the day, use the 30-minute rule
+\end{itemize}
+
+\blk{DBMS (60 min)}
+\begin{itemize}
+\item Learn: relation, tuple, attribute, domain, degree, cardinality; keys: super, candidate, primary, alternate, foreign, composite.
+\item Practice: identify all keys in Student, Course, Enrollment; write why a foreign key exists.
+\item Q\&A: ``Primary key vs unique key?'', ``Candidate key vs super key?''
+\end{itemize}
+
+\blk{Notes}
+Start the pattern sheet: \emph{Hashing/frequency map} and \emph{In-place two-pass} (recognize, template, examples).
+
+% ---------------- FRIDAY ----------------
+\dayplan{Friday}{Arrays (medium)}{Relational algebra}
+\blk{DSA learn (45 min)}
+Kadane's intuition, Dutch National Flag (3-pointer partition), the idea behind next permutation. \emph{Source:} Striver A2Z Step 3 (arrays, medium).
+
+\blk{DSA practice (105 min), 5 problems}
+\begin{itemize}
+\item Maximum Subarray (LC 53), Kadane
+\item Sort Colors (LC 75), one-pass Dutch flag
+\item Best Time to Buy and Sell Stock (LC 121)
+\item Rearrange Array Elements by Sign (LC 2149)
+\item Next Permutation (LC 31): likely a struggle, use the hint rule
+\end{itemize}
+
+\blk{DBMS (60 min)}
+\begin{itemize}
+\item Learn: select, project, union, intersection, difference, cartesian product, rename, joins (natural, theta, outer), division (basic idea).
+\item Practice: write 6 relational algebra queries on Student/Course/Enrollment.
+\item Q\&A: ``Why is SQL declarative and relational algebra procedural?''
+\end{itemize}
+
+\blk{Notes}
+Add \emph{Kadane} and \emph{Dutch flag} to the pattern sheet. Update the mistake log with Thursday and Friday failures.
+
+% ---------------- SATURDAY ----------------
+\dayplan{Saturday}{Prefix sum, majority, 3-sum}{ER to tables}
+\blk{DSA learn (45 min)}
+Prefix sum, the ``prefix sum + hash map'' trick for subarray sums, Moore's voting algorithm.
+
+\blk{DSA practice (105 min), 5 problems}
+\begin{itemize}
+\item Majority Element (LC 169), Moore's voting
+\item Subarray Sum Equals K (LC 560), prefix sum + map
+\item Pascal's Triangle (LC 118)
+\item 3Sum (LC 15): sort + two pointers, dry-run the dedupe carefully
+\item Set Matrix Zeroes (LC 73), optional stretch
+\end{itemize}
+
+\blk{DBMS (60 min)}
+\begin{itemize}
+\item Learn: ER to relational tables: strong and weak entities, 1:N (FK on the many side), M:N (junction table), multivalued attributes, generalization.
+\item Practice: convert Wednesday's two diagrams into tables with PKs and FKs, plus one new diagram (library: books, members, loans).
+\end{itemize}
+
+\blk{Notes}
+Add \emph{Prefix sum + hashmap} and \emph{Majority voting} to the pattern sheet.
+
+% ---------------- SUNDAY ----------------
+\dayplan{Sunday}{Weekly review}{DBMS review}
+About 3 hours, lighter than a normal day.
+\begin{itemize}
+\item \textbf{Redo (60 min):} 5 problems from the mistake log (likely Next Permutation, 3Sum, Longest Consecutive Sequence, Subarray Sum = K). Code from scratch.
+\item \textbf{Timed set (60 min):} 2 unseen medium problems, 30 min each (e.g. Product of Array Except Self LC 238, Top K Frequent Elements LC 347). Treat it as an interview.
+\item \textbf{DBMS review (45 min):} answer all of this week's Q\&A questions aloud; revisit any you stumbled on.
+\item \textbf{Tracker review (15 min):} count problems solved, mark revision dates, write 3 bullets: what went well, what to fix, what to change next week.
+\end{itemize}
+
+\section*{Week 1 checkpoint}
+About 34 DSA problems plus the Sunday redo and timed set; 6 DBMS topics, 10+ Q\&A answers, 5+ ER diagrams.\\
+Revision: Tuesday revise Monday's problems; Thursday revise Monday's again (3-day rule), and so on, as set up in your tracker.
+
+\textbf{Ready for Week 2 if you can:}
+\begin{itemize}
+\item Write all 5 sorts from memory
+\item Explain hash-map and prefix-sum patterns in 2 minutes
+\item Solve Kadane and Two Sum without help
+\item Draw an ER diagram and convert it to tables
+\end{itemize}
+If you fall behind, cut the optional problems, but never the DBMS hour or the Sunday review.
+
+\subsection*{Week 1 tracker}
+\begin{tabular}{@{}p{2.2cm}p{2.2cm}p{2.2cm}p{2.2cm}p{2.2cm}p{2.2cm}@{}}
+\toprule
+\textbf{Day} & \textbf{DSA solved} & \textbf{Struggled} & \textbf{DBMS done} & \textbf{Hours} & \textbf{Rating 1--5} \\ \midrule
+Mon &&&&& \\[6pt]
+Tue &&&&& \\[6pt]
+Wed &&&&& \\[6pt]
+Thu &&&&& \\[6pt]
+Fri &&&&& \\[6pt]
+Sat &&&&& \\[6pt]
+Sun &&&&& \\[6pt]
+\bottomrule
+\end{tabular}
+
+\end{document}

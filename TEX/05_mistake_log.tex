@@ -1,0 +1,68 @@
+\documentclass[10pt,a4paper,landscape]{article}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs,longtable,array,enumitem,xcolor,amssymb,fancyhdr,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black}
+\definecolor{accent}{HTML}{1F4E79}
+\newcommand{\cb}{$\square$}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Mistake Log}
+\rhead{Page \thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+\begin{document}
+
+\begin{center}
+{\LARGE \textbf{Mistake Log}}\\[4pt]
+Every problem you failed, needed a hint for, or took more than 45 minutes on goes here. Re-read it every Sunday.
+\end{center}
+
+\section*{Failure categories (use these codes in the table)}
+\begin{tabular}{@{}lp{9cm}lp{9cm}@{}}
+\textbf{PAT} & Didn't recognise the pattern &
+\textbf{EDGE} & Missed an edge case (empty, single element, negatives, duplicates) \\
+\textbf{IMPL} & Knew the idea, bugs in implementation &
+\textbf{COMP} & Wrong or too slow complexity (TLE) \\
+\textbf{KNOW} & Missing concept (e.g. never learnt KMP) &
+\textbf{PANIC} & Rushed or froze; didn't dry-run \\
+\end{tabular}
+
+\section*{Log}
+\begin{longtable}{@{}p{0.6cm}p{1.6cm}p{4cm}p{2.4cm}p{1.2cm}p{5cm}p{5cm}p{0.7cm}p{0.7cm}p{0.7cm}@{}}
+\toprule
+\textbf{\#} & \textbf{Date} & \textbf{Problem} & \textbf{Pattern} & \textbf{Code} & \textbf{Why I failed} & \textbf{The trick / what I'll do next time} & \textbf{3d} & \textbf{7d} & \textbf{30d} \\ \midrule \endhead
+1 & Wk1 Fri & Next Permutation (LC 31) & Array / permutation & KNOW & Didn't know the pivot-and-swap idea & Find the first decreasing element from the right, swap with next larger, reverse the suffix & \cb & \cb & \cb \\ \hline
+2 & & & & & & & \cb & \cb & \cb \\[12pt] \hline
+3 & & & & & & & \cb & \cb & \cb \\[12pt] \hline
+4 & & & & & & & \cb & \cb & \cb \\[12pt] \hline
+5 & & & & & & & \cb & \cb & \cb \\[12pt] \hline
+6 & & & & & & & \cb & \cb & \cb \\[12pt] \hline
+7 & & & & & & & \cb & \cb & \cb \\[12pt] \hline
+8 & & & & & & & \cb & \cb & \cb \\[12pt] \hline
+9 & & & & & & & \cb & \cb & \cb \\[12pt] \hline
+10 & & & & & & & \cb & \cb & \cb \\[12pt] \hline
+11 & & & & & & & \cb & \cb & \cb \\[12pt] \hline
+12 & & & & & & & \cb & \cb & \cb \\[12pt] \hline
+13 & & & & & & & \cb & \cb & \cb \\[12pt] \hline
+14 & & & & & & & \cb & \cb & \cb \\[12pt] \hline
+15 & & & & & & & \cb & \cb & \cb \\[12pt] \hline
+\bottomrule
+\end{longtable}
+
+\newpage
+\section*{Weekly review (fill every Sunday)}
+\begin{tabular}{@{}p{3.5cm}p{20cm}@{}}
+\toprule
+\textbf{Week \#} & \\[8pt] \midrule
+Failures this week & \\[14pt]
+Most common code (PAT/EDGE/\ldots) & \\[14pt]
+Patterns to revisit & \\[14pt]
+Problems redone successfully & \\[14pt]
+One habit to change next week & \\[14pt]
+\bottomrule
+\end{tabular}
+
+\end{document}

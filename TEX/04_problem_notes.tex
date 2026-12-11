@@ -1,0 +1,78 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs,longtable,array,enumitem,xcolor,amssymb,fancyhdr,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black}
+\definecolor{accent}{HTML}{1F4E79}
+\newcommand{\cb}{$\square$}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Per-Problem Notes}
+\rhead{Page \thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+% \probnote{Problem name (LC #)}{Pattern}{Date}{Idea}{Complexity}{Trap / edge case}
+\newcommand{\probnote}[6]{%
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+\textbf{\textcolor{accent}{#1}} \hfill \textit{Pattern: #2} \quad #3\\[2pt]
+\textbf{Idea:} #4\\
+\textbf{Complexity:} #5\\
+\textbf{Trap:} #6}}\par\vspace{5pt}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE \textbf{Per-Problem Notes}}\\[4pt]
+Rule: 3 lines maximum. Idea, complexity, trap or edge case.
+\end{center}
+
+\section*{Format}
+Write one box per problem \emph{after} you solve it (or after you read the solution). If you cannot state the idea in one sentence, you have not understood it yet.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Idea:} the key insight in one sentence (not the code).
+\item \textbf{Complexity:} time and space, with the reason if non-obvious.
+\item \textbf{Trap:} the edge case or mistake that would have cost you the problem.
+\end{itemize}
+
+\section*{Filled examples}
+\probnote{Two Sum (LC 1)}{Hashing}{Week 1, Thu}{For each x, look up (target - x) in a map of values seen so far.}{$O(n)$ time, $O(n)$ space}{Insert into the map \emph{after} checking, so an element isn't paired with itself.}
+
+\probnote{Maximum Subarray (LC 53)}{Kadane}{Week 1, Fri}{At each index, either extend the running sum or restart from the current element.}{$O(n)$ time, $O(1)$ space}{All-negative arrays: initialise best with nums[0], not 0.}
+
+\probnote{Subarray Sum Equals K (LC 560)}{Prefix sum + map}{Week 1, Sat}{Count earlier prefix sums equal to (current prefix - K).}{$O(n)$ time, $O(n)$ space}{Seed the map with \{0:1\}; sliding window fails because of negatives.}
+
+\newpage
+\section*{Blank notes (copy as needed)}
+\probnote{\hspace{5cm}}{\hspace{2cm}}{\hspace{1.5cm}}{\\[10pt]}{\\[2pt]}{\\[10pt]}
+\probnote{\hspace{5cm}}{\hspace{2cm}}{\hspace{1.5cm}}{\\[10pt]}{\\[2pt]}{\\[10pt]}
+\probnote{\hspace{5cm}}{\hspace{2cm}}{\hspace{1.5cm}}{\\[10pt]}{\\[2pt]}{\\[10pt]}
+\probnote{\hspace{5cm}}{\hspace{2cm}}{\hspace{1.5cm}}{\\[10pt]}{\\[2pt]}{\\[10pt]}
+\probnote{\hspace{5cm}}{\hspace{2cm}}{\hspace{1.5cm}}{\\[10pt]}{\\[2pt]}{\\[10pt]}
+\probnote{\hspace{5cm}}{\hspace{2cm}}{\hspace{1.5cm}}{\\[10pt]}{\\[2pt]}{\\[10pt]}
+\probnote{\hspace{5cm}}{\hspace{2cm}}{\hspace{1.5cm}}{\\[10pt]}{\\[2pt]}{\\[10pt]}
+\probnote{\hspace{5cm}}{\hspace{2cm}}{\hspace{1.5cm}}{\\[10pt]}{\\[2pt]}{\\[10pt]}
+
+\newpage
+\section*{Problem tracker (one row per problem)}
+Revision columns: tick when you re-solve the problem at 1, 3, 7 and 30 days.
+\begin{longtable}{@{}p{0.7cm}p{4.3cm}p{2.6cm}p{1.8cm}p{1.2cm}p{0.9cm}p{0.9cm}p{0.9cm}p{0.9cm}@{}}
+\toprule \textbf{\#} & \textbf{Problem} & \textbf{Pattern} & \textbf{Date} & \textbf{Tries} & \textbf{1d} & \textbf{3d} & \textbf{7d} & \textbf{30d} \\ \midrule \endhead
+1 & Two Sum (LC 1) & Hashing & & & \cb & \cb & \cb & \cb \\
+\multicolumn{9}{l}{\rule{0pt}{14pt}} \\ \hline
+\multicolumn{9}{l}{\rule{0pt}{14pt}} \\ \hline
+\multicolumn{9}{l}{\rule{0pt}{14pt}} \\ \hline
+\multicolumn{9}{l}{\rule{0pt}{14pt}} \\ \hline
+\multicolumn{9}{l}{\rule{0pt}{14pt}} \\ \hline
+\multicolumn{9}{l}{\rule{0pt}{14pt}} \\ \hline
+\multicolumn{9}{l}{\rule{0pt}{14pt}} \\ \hline
+\multicolumn{9}{l}{\rule{0pt}{14pt}} \\ \hline
+\multicolumn{9}{l}{\rule{0pt}{14pt}} \\ \hline
+\multicolumn{9}{l}{\rule{0pt}{14pt}} \\ \hline
+\multicolumn{9}{l}{\rule{0pt}{14pt}} \\ \hline
+\multicolumn{9}{l}{\rule{0pt}{14pt}} \\ \hline
+\bottomrule
+\end{longtable}
+
+\end{document}

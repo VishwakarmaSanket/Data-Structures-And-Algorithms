@@ -1,0 +1,126 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs,longtable,array,enumitem,xcolor,amssymb,fancyhdr,listings,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black}
+\definecolor{accent}{HTML}{1F4E79}
+\newcommand{\cb}{$\square$}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{DBMS Notes}
+\rhead{Page \thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\lstset{basicstyle=\ttfamily\small,frame=single,language=SQL,breaklines=true,
+  keywordstyle=\color{accent}\bfseries}
+
+% \qa{Question}{Answer}
+\newcommand{\qa}[2]{\textbf{Q. #1}\\ \textit{A.} #2\par\vspace{4pt}}
+% \qablank{Question}
+\newcommand{\qablank}[1]{\textbf{Q. #1}\\ \textit{A.} \rule{0pt}{4ex}\hrulefill\\[8pt]\hrulefill\\[8pt]\par}
+
+\begin{document}
+
+\begin{center}
+{\LARGE \textbf{DBMS Notes}}\\[4pt]
+Part 1: topic page template \quad Part 2: Interview Q\&A
+\end{center}
+
+\section*{Rules}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item One page per topic. If it needs two pages, split the topic.
+\item Always fill ``Why does this exist?'' first. Interviews test the why.
+\item Draw at least one diagram per page (ER diagram, B+ tree, schedule, normalization steps).
+\item Run every SQL snippet on a real database before writing it down.
+\end{itemize}
+
+\newpage
+\section*{Part 1: Topic page template}
+
+\subsection*{Filled example: Primary key vs Unique key}
+\textbf{Topic:} Keys \hfill \textbf{Date:} Week 1, Thu \hfill \textbf{Confidence:} 3/5
+
+\textbf{Why does this exist?} Each row needs an identity so the database can find, join and constrain rows without ambiguity.
+
+\textbf{Core definitions:}
+\begin{itemize}[itemsep=1pt]
+\item \textbf{Super key:} any set of attributes that uniquely identifies a row.
+\item \textbf{Candidate key:} a minimal super key.
+\item \textbf{Primary key:} the candidate key chosen as the main identifier (unique, not null, one per table).
+\item \textbf{Unique key:} unique values, NULL allowed (count of NULLs is DBMS-specific), many per table.
+\end{itemize}
+
+\textbf{Example:}
+\begin{lstlisting}
+CREATE TABLE student (
+  id     INT PRIMARY KEY,
+  email  VARCHAR(100) UNIQUE,
+  name   VARCHAR(50) NOT NULL
+);
+\end{lstlisting}
+
+\textbf{Gotchas:} a table can have only one primary key but many unique keys; a composite key is still ONE key made of several columns.
+
+\newpage
+\subsection*{Blank topic page}
+\textbf{Topic:} \underline{\hspace{6cm}} \hfill \textbf{Date:} \underline{\hspace{3cm}} \hfill \textbf{Confidence:} \underline{\hspace{1cm}}/5
+
+\textbf{Why does this exist?}\\[30pt]
+\textbf{Core definitions:}\\[70pt]
+\textbf{Diagram:}\\[1ex]
+\fbox{\parbox[t][6cm][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\centering draw here (or paste a photo)}}\\[8pt]
+\textbf{Example / SQL:}\\[60pt]
+\textbf{Gotchas and trade-offs:}\\[40pt]
+\textbf{Interview questions this topic answers:}\\[30pt]
+
+\newpage
+\subsection*{Topic checklist (tick when notes + diagram + SQL are done)}
+\begin{tabular}{@{}p{8cm}p{8cm}@{}}
+\cb\ DBMS intro, file system vs DBMS & \cb\ Joins \\
+\cb\ Data models, 3-schema architecture & \cb\ Subqueries, set operations \\
+\cb\ ER model & \cb\ Window functions, CTEs \\
+\cb\ Relational model, keys & \cb\ Functional dependencies \\
+\cb\ Relational algebra & \cb\ Normalization (1NF--BCNF) \\
+\cb\ ER to tables & \cb\ Transactions and ACID \\
+\cb\ DDL, DML, constraints & \cb\ Serializability, concurrency problems \\
+\cb\ Aggregates, group by, having & \cb\ Isolation levels, locking, MVCC \\
+\cb\ Recovery (WAL, checkpoints) & \cb\ Indexing, B+ trees \\
+\cb\ Query processing and optimization & \cb\ Partitioning, sharding, replication \\
+\cb\ NoSQL, CAP theorem & \cb\ Caching basics \\
+\end{tabular}
+
+\newpage
+\section*{Part 2: Interview Q\&A}
+Write your own answer in 2--3 sentences. Then say it aloud. Add new questions whenever you meet one.
+
+\subsection*{Example answered}
+\qa{Why DBMS over a file system?}{A file system leaves you to handle redundancy, inconsistency, concurrent access and security yourself. A DBMS provides all of these centrally, plus transactions and a query language, so applications don't reimplement them.}
+
+\subsection*{Week 1 questions (write your answers)}
+\qablank{What is data independence? Physical vs logical?}
+\qablank{Schema vs instance?}
+\qablank{What is the 3-schema architecture and why does it exist?}
+\qablank{DDL vs DML vs DCL vs TCL?}
+\qablank{Strong entity vs weak entity?}
+\qablank{Primary key vs unique key?}
+\qablank{Candidate key vs super key?}
+\qablank{Why does a foreign key exist?}
+\qablank{Why is SQL declarative and relational algebra procedural?}
+\qablank{How do you convert an M:N relationship into tables?}
+
+\subsection*{Questions to add later}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Clustered vs non-clustered index?
+\item Why B+ trees instead of binary trees or hash tables for indexes?
+\item What are ACID properties? Give a real example for each.
+\item Explain the four isolation levels and the anomalies each prevents.
+\item 1NF vs 2NF vs 3NF vs BCNF? When would you denormalize?
+\item What is a deadlock? How is it detected and prevented?
+\item Delete vs truncate vs drop?
+\item Inner join vs left join vs full join?
+\item WHERE vs HAVING?
+\item SQL vs NoSQL, and what does CAP theorem say?
+\end{itemize}
+
+\end{document}

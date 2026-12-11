@@ -1,0 +1,190 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs,longtable,array,enumitem,xcolor,amssymb,fancyhdr,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black}
+\newcommand{\cb}{$\square$}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{DSA + DBMS: 12-Week Plan}
+\rhead{Page \thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% Week table environment: Day | DSA | DBMS | Done
+\newenvironment{wk}{%
+\begin{longtable}{@{}p{1.0cm}p{7.0cm}p{6.6cm}c@{}}
+\toprule \textbf{Day} & \textbf{DSA} & \textbf{DBMS} & \textbf{Done} \\ \midrule \endhead
+}{\bottomrule\end{longtable}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE \textbf{DSA + DBMS: 12-Week Restart Plan}}\\[4pt]
+Weeks 1--3 are a \emph{fast restart}: revise concepts quickly, solve problems properly.
+\end{center}
+
+\section*{Daily structure (about 4 to 4.5 hours)}
+\begin{tabular}{@{}llp{10cm}@{}}
+\toprule
+\textbf{Block} & \textbf{Time} & \textbf{What} \\ \midrule
+DSA learn & 45 min & Watch or read one topic (1.5x speed for revision topics) \\
+DSA practice & 105 min & 3--5 problems with the struggle rule below \\
+DBMS & 60 min & 30 min learn + 30 min SQL or interview Q\&A \\
+Notes + revision & 30 min & Write notes, revise yesterday's problems \\
+\bottomrule
+\end{tabular}
+
+\textbf{Sunday = weekly review:} redo 5 problems you got wrong, one LeetCode contest or a timed 90-minute mock, revise the week's DBMS notes.
+
+\section*{Rules for effective practice}
+\subsection*{DSA}
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item Learn patterns, not problems. After solving ask: what clue told me which pattern to use?
+\item 30-minute rule: think 20--30 min on paper, then take a hint, then after 15 more minutes watch the solution.
+\item Re-code every problem you couldn't solve from scratch the same day, and again after 3 days.
+\item Always state time and space complexity.
+\item Dry-run on paper before submitting.
+\item Keep a mistake log and re-read it every Sunday.
+\item Spaced revision at 1, 3, 7 and 30 days.
+\item One language, one sheet.
+\end{enumerate}
+\subsection*{DBMS}
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item Run everything: install MySQL or PostgreSQL and execute every query you learn.
+\item Draw it: ER diagrams, B+ tree inserts, schedules, normalization steps.
+\item Ask ``why does this exist?'' for every concept.
+\item Keep an interview Q\&A list and answer aloud in 2--3 sentences.
+\item 3--5 SQL questions daily from Week 2 onward.
+\end{enumerate}
+
+\section*{Sources}
+\textbf{DSA:} Striver A2Z sheet and Take U Forward videos (primary), NeetCode 150 (pattern revision), LeetCode (practice and contests), Abdul Bari (recursion/DP intuition).\\
+\textbf{DBMS:} Gate Smashers or Knowledge Gate, SQLBolt, LeetCode SQL 50, DataLemur, \emph{Database System Concepts} (Silberschatz, reference), ``Use The Index, Luke''.
+
+\newpage
+\section*{Weekly plan}
+
+\subsection*{Week 1: Basics, sorting, arrays (fast restart)}
+\begin{wk}
+Mon & Patterns, STL/collections, complexity; 5 pattern-printing and math problems (digits, GCD, prime, palindrome) & What is DBMS, file system vs DBMS, 3-tier architecture & \cb \\
+Tue & Sorting: selection, bubble, insertion, merge, quick; code each from scratch & Data models, schemas, ER model basics & \cb \\
+Wed & Arrays easy: largest, second largest, rotate, remove duplicates, move zeros & ER diagram: entities, relationships, cardinality; draw 2 examples & \cb \\
+Thu & Hashing basics, frequency maps, two-sum, longest consecutive sequence & Relational model, keys (super, candidate, primary, foreign) & \cb \\
+Fri & Arrays medium: Kadane, Dutch flag, next permutation, stock buy/sell, rearrange by sign & Relational algebra (select, project, join, union) & \cb \\
+Sat & Prefix sum, subarray sum = K, majority element, 3-sum & ER to tables conversion; 3 practice conversions & \cb \\
+\end{wk}
+
+\subsection*{Week 2: Binary search, strings, bit manipulation}
+\begin{wk}
+Mon & Binary search basics, lower/upper bound, first/last occurrence & Install MySQL/Postgres; DDL: create, alter, drop, constraints & \cb \\
+Tue & Search in rotated array (I, II), peak element, search in 2D matrix & DML: insert, update, delete, select, where, order by & \cb \\
+Wed & Binary search on answer: Koko bananas, ship packages, aggressive cows & Aggregates, group by, having; 5 problems & \cb \\
+Thu & Strings: reverse words, valid anagram, longest common prefix, isomorphic & Joins: inner, left, right, full, self; 5 problems & \cb \\
+Fri & Strings medium: longest palindromic substring, KMP basics, string to integer & Subqueries (correlated and uncorrelated) & \cb \\
+Sat & Bit manipulation: check/set/clear bit, power of 2, single number I/II/III, XOR tricks & SQL practice: LeetCode SQL 50, first 10 & \cb \\
+\end{wk}
+
+\subsection*{Week 3: Linked list, recursion, backtracking}
+\begin{wk}
+Mon & Singly LL: insert, delete, reverse (iterative and recursive), middle & SQL: set operations, case, null handling; 5 problems & \cb \\
+Tue & Cycle detection (start node), palindrome LL, merge two sorted lists & Window functions: row\_number, rank, dense\_rank, lag/lead & \cb \\
+Wed & Remove nth from end, add two numbers, intersection, sort list & CTEs, views, stored procedures, triggers & \cb \\
+Thu & Doubly LL, flatten LL, copy list with random pointer, LRU cache design & SQL practice: LeetCode SQL 50, next 10 & \cb \\
+Fri & Recursion: subsets, permutations, subsequence sum, combination sum I/II & Functional dependencies, Armstrong's axioms, closure & \cb \\
+Sat & Backtracking: N-Queens, Sudoku, palindrome partitioning, word search & Normalization: 1NF, 2NF, 3NF, BCNF with examples & \cb \\
+\end{wk}
+
+\subsection*{Week 4: Stack, queue, sliding window, two pointers}
+\begin{wk}
+Mon & Stack implementation, valid parentheses, min stack, postfix/prefix & Normalization practice: decomposition, lossless join, dependency preservation & \cb \\
+Tue & Monotonic stack: next greater (I, II), next smaller, stock span & Transactions and ACID with real examples & \cb \\
+Wed & Largest rectangle in histogram, trapping rain water, asteroid collision & Schedules, serializability, conflict vs view & \cb \\
+Thu & Queue, deque, circular queue, sliding window maximum, queue via stacks & Concurrency problems: dirty read, lost update, phantom & \cb \\
+Fri & Sliding window: longest substring without repeat, max consecutive ones III, fruits into baskets & Isolation levels with demos in two terminal sessions & \cb \\
+Sat & Two pointers: container with most water, 3-sum, 4-sum, minimum window substring & Locking: shared/exclusive, 2PL, deadlock detection and prevention & \cb \\
+\end{wk}
+
+\subsection*{Week 5: Heaps, greedy}
+\begin{wk}
+Mon & Heap fundamentals, priority queue, kth largest/smallest & MVCC, timestamp ordering & \cb \\
+Tue & Merge k sorted lists, top-k frequent, task scheduler, median of data stream & Recovery: WAL, checkpoints, undo/redo & \cb \\
+Wed & Greedy: assign cookies, lemonade change, jump game I/II, fractional knapsack & Indexing basics: dense/sparse, clustered/non-clustered & \cb \\
+Thu & Activity selection, job sequencing, N meetings, min platforms, insert interval & B-tree vs B+ tree; draw insertions and deletions & \cb \\
+Fri & Greedy medium: candy, gas station, partition labels, minimum number of arrows & Hash index, composite indexes, covering index, EXPLAIN & \cb \\
+Sat & Revision of Weeks 1--5 patterns (redo mistake log) & SQL: 10 mixed hard problems & \cb \\
+\end{wk}
+
+\subsection*{Week 6: Trees I}
+\begin{wk}
+Mon & Binary tree traversals: pre/in/post/level order, recursive and iterative & Query processing steps, parsing, optimization & \cb \\
+Tue & Height, diameter, balanced tree, same tree, symmetric tree, LCA & Query optimization, cost-based vs rule-based & \cb \\
+Wed & Zigzag, boundary traversal, vertical order, top/bottom view & Join algorithms: nested loop, hash join, sort-merge & \cb \\
+Thu & Max path sum, children sum, nodes at distance K, burn tree & Reading EXPLAIN output on real queries & \cb \\
+Fri & Construct tree from pre+in and in+post, serialize/deserialize & Keys and constraints in depth, referential integrity & \cb \\
+Sat & Morris traversal, flatten tree, tree revision & SQL: 10 more problems; revise the week's notes & \cb \\
+\end{wk}
+
+\subsection*{Week 7: Trees II (BST), tries}
+\begin{wk}
+Mon & BST: search, insert, delete, floor/ceil, kth smallest & Normalization vs denormalization trade-offs & \cb \\
+Tue & Validate BST, LCA in BST, BST iterator, two-sum in BST & Schema design: library or e-commerce DB & \cb \\
+Wed & Recover BST, largest BST in binary tree, BST from preorder & Schema design: Twitter/Uber-like DB & \cb \\
+Thu & Tries: implement, longest word, max XOR pair & Partitioning and sharding intro & \cb \\
+Fri & Trie problems: word search II, count distinct substrings & Replication: master-slave, master-master, consistency & \cb \\
+Sat & Tree and BST revision, 5 mixed problems & Mock Q\&A: 30 DBMS interview questions, spoken & \cb \\
+\end{wk}
+
+\subsection*{Week 8: Graphs I}
+\begin{wk}
+Mon & Graph representation, BFS, DFS, connected components & NoSQL overview: key-value, document, column, graph & \cb \\
+Tue & Number of islands, flood fill, rotten oranges, 0/1 matrix & CAP theorem, BASE vs ACID & \cb \\
+Wed & Cycle detection (directed and undirected), bipartite check & MongoDB basics: CRUD, aggregation & \cb \\
+Thu & Topological sort (DFS and Kahn's), course schedule I/II, alien dictionary & SQL vs NoSQL: when to choose which & \cb \\
+Fri & Shortest path: BFS on unweighted, Dijkstra & Caching basics (Redis), cache invalidation & \cb \\
+Sat & Word ladder I/II, shortest path in grid, cheapest flights & SQL: 10 hard problems & \cb \\
+\end{wk}
+
+\subsection*{Week 9: Graphs II}
+\begin{wk}
+Mon & Bellman-Ford, Floyd-Warshall & Data warehousing, OLTP vs OLAP & \cb \\
+Tue & DSU: union-find with rank and path compression & Database security, SQL injection, roles & \cb \\
+Wed & MST: Kruskal and Prim; number of provinces, accounts merge & Revise normalization and transactions with 10 fresh problems & \cb \\
+Thu & Kosaraju (SCC), bridges, articulation points & Revise indexing and query optimization & \cb \\
+Fri & Graph mixed problems (5 medium) & Full DBMS mock: 40 questions in 45 min, self-evaluate & \cb \\
+Sat & Graph revision plus a 90-minute timed set & Fix gaps from the mock & \cb \\
+\end{wk}
+
+\subsection*{Weeks 10--11: Dynamic programming}
+\begin{longtable}{@{}p{1.0cm}p{7.0cm}p{7.0cm}c@{}}
+\toprule \textbf{Day} & \textbf{Week 10} & \textbf{Week 11} & \textbf{Done} \\ \midrule \endhead
+Mon & Intro: Fibonacci, climbing stairs, memoization vs tabulation & Partition DP: matrix chain, burst balloons & \cb \\
+Tue & 1D DP: house robber, frog jump, ninja training & Stocks series I--IV, with cooldown/fee & \cb \\
+Wed & 2D/grid DP: unique paths, min path sum, triangle & LIS (also $O(n \log n)$), longest bitonic, number of LIS & \cb \\
+Thu & Subset DP: subset sum, partition equal subset, count subsets, target sum & String DP: LCS, LPS, edit distance, shortest common supersequence & \cb \\
+Fri & Knapsack: 0/1, unbounded, coin change I/II, rod cutting & Regex/wildcard matching, distinct subsequences & \cb \\
+Sat & DP revision, 5 mixed problems & DP on trees and bitmasks (intro) & \cb \\
+\bottomrule
+\end{longtable}
+\textbf{DBMS in Weeks 10--11 (1 hr/day):} SQL interview practice (LeetCode SQL hard, DataLemur), revise your Q\&A notes, and one mini-project: build a normalized schema, write 15 queries and indexes for it, and explain the design aloud.
+
+\subsection*{Week 12: Consolidation}
+\begin{itemize}[leftmargin=*,label=\cb,itemsep=1pt]
+\item Mon--Tue: Segment tree / Fenwick intro, plus advanced topics (intervals, math, hard tries)
+\item Wed--Thu: Full mock interviews, 2 problems in 60 min each day
+\item Fri: Redo every problem in your mistake log
+\item Sat: Final DBMS mock and a final DSA contest
+\item Sun: Analyze weaknesses and decide what to repeat
+\end{itemize}
+
+\section*{Parallel habits}
+\begin{itemize}[leftmargin=*,label=\cb,itemsep=1pt]
+\item GitHub repo of solutions, with the pattern name in each filename.
+\item One weekly LeetCode contest from Week 3 onward (speed practice, not rating).
+\item Every two weeks, explain a topic aloud (friend or recording).
+\item From Week 8, add one OS/Networks topic in the Sunday slot if prepping for placements.
+\item Track problems solved, mistakes, and hours; review weekly.
+\end{itemize}
+
+\end{document}

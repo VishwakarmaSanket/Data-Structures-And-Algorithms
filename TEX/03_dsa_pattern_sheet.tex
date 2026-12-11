@@ -1,0 +1,131 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs,longtable,array,enumitem,xcolor,amssymb,fancyhdr,listings,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black}
+\definecolor{accent}{HTML}{1F4E79}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{DSA Pattern Sheet}
+\rhead{Page \thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\lstset{basicstyle=\ttfamily\small,frame=single,language=C++,breaklines=true,
+  keywordstyle=\color{accent}\bfseries,commentstyle=\color{gray}}
+
+% \patternhead{Name}{Category}
+\newcommand{\patternhead}[2]{\section*{\textcolor{accent}{#1}} \textit{Category: #2}\par}
+
+\begin{document}
+
+\begin{center}
+{\LARGE \textbf{DSA Pattern Sheet}}\\[4pt]
+Pattern $\rightarrow$ how to recognize it $\rightarrow$ template code $\rightarrow$ 3 example problems
+\end{center}
+
+\section*{How to use this sheet}
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item Add a new page (copy the blank template at the end) the first time a problem teaches you a new pattern.
+\item \textbf{Recognize} is the most important field: write the \emph{clue words or constraints} in the problem that point to the pattern.
+\item \textbf{Template} should be code you can type from memory. Keep it generic (no problem-specific names).
+\item List exactly 3 examples: one easy, one medium, one that tricked you.
+\item Re-read the whole sheet every Sunday.
+\end{enumerate}
+
+\section*{Pattern index}
+\begin{longtable}{@{}p{0.8cm}p{4.5cm}p{3cm}p{3.5cm}p{2.5cm}@{}}
+\toprule \textbf{\#} & \textbf{Pattern} & \textbf{Week learned} & \textbf{Confidence 1--5} & \textbf{Last revised} \\ \midrule \endhead
+1 & Hashing / frequency map & 1 & & \\
+2 & Prefix sum + hashmap & 1 & & \\
+3 & Kadane's algorithm & 1 & & \\
+4 & Dutch flag (3-pointer partition) & 1 & & \\
+5 & Moore's voting & 1 & & \\
+6 & & & & \\
+7 & & & & \\
+8 & & & & \\
+9 & & & & \\
+10 & & & & \\
+\bottomrule
+\end{longtable}
+
+% ========== FILLED EXAMPLE 1 ==========
+\newpage
+\patternhead{Prefix Sum + Hashmap}{Arrays / Hashing}
+\textbf{Recognize it when:}
+\begin{itemize}[itemsep=1pt]
+\item Question asks about a \emph{contiguous subarray} with a given sum / count / divisibility.
+\item Negative numbers are allowed (so sliding window fails).
+\item Need to count subarrays, not just find one.
+\end{itemize}
+\textbf{Core idea:} sum(i..j) = prefix[j] - prefix[i-1]. So for each j, count earlier prefixes equal to (prefix[j] - K).
+
+\textbf{Template:}
+\begin{lstlisting}
+unordered_map<int,int> cnt;
+cnt[0] = 1;              // empty prefix
+int sum = 0, ans = 0;
+for (int x : nums) {
+    sum += x;
+    if (cnt.count(sum - K)) ans += cnt[sum - K];
+    cnt[sum]++;
+}
+\end{lstlisting}
+\textbf{Complexity:} time $O(n)$, space $O(n)$.\\
+\textbf{Traps:} forgetting \texttt{cnt[0]=1}; updating the map before querying it.
+
+\textbf{Example problems:}
+\begin{enumerate}[itemsep=1pt]
+\item Subarray Sum Equals K (LC 560), medium
+\item Continuous Subarray Sum (LC 523), medium
+\item Binary Subarrays With Sum (LC 930), medium
+\end{enumerate}
+
+% ========== FILLED EXAMPLE 2 ==========
+\newpage
+\patternhead{Kadane's Algorithm}{Arrays / DP-lite}
+\textbf{Recognize it when:}
+\begin{itemize}[itemsep=1pt]
+\item Maximum (or minimum) sum of a \emph{contiguous} subarray.
+\item Each element: either extend the previous subarray or start fresh.
+\end{itemize}
+\textbf{Template:}
+\begin{lstlisting}
+int best = nums[0], cur = nums[0];
+for (int i = 1; i < n; i++) {
+    cur = max(nums[i], cur + nums[i]);
+    best = max(best, cur);
+}
+\end{lstlisting}
+\textbf{Complexity:} time $O(n)$, space $O(1)$.\\
+\textbf{Traps:} all-negative arrays (don't initialise best to 0); printing the subarray needs start/end tracking.
+
+\textbf{Example problems:}
+\begin{enumerate}[itemsep=1pt]
+\item Maximum Subarray (LC 53), medium
+\item Maximum Product Subarray (LC 152), medium
+\item Maximum Sum Circular Subarray (LC 918), medium
+\end{enumerate}
+
+% ========== BLANK TEMPLATE ==========
+\newpage
+\patternhead{\underline{\hspace{7cm}}}{\underline{\hspace{4cm}}}
+\textbf{Recognize it when (clue words / constraints):}
+\begin{itemize}[itemsep=14pt]
+\item \rule{0pt}{1ex}
+\item
+\item
+\end{itemize}
+\textbf{Core idea (1--2 lines):}\\[28pt]
+\textbf{Template code:}\\[1ex]
+\fbox{\parbox[t][6.5cm][t]{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\ }}\\[6pt]
+\textbf{Complexity:} time \underline{\hspace{3cm}} \quad space \underline{\hspace{3cm}}\\[6pt]
+\textbf{Traps / edge cases:}\\[28pt]
+\textbf{3 example problems (easy / medium / the one that tricked me):}
+\begin{enumerate}[itemsep=10pt]
+\item
+\item
+\item
+\end{enumerate}
+
+\end{document}
